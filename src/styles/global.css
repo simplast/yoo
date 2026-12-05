@@ -28,6 +28,10 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { font-size: 16px; scroll-behavior: smooth; }
+/* 字号切换：整站排版基于 rem，改根字号即可整体缩放 */
+html[data-text-size="sm"] { font-size: 14px; }
+html[data-text-size="lg"] { font-size: 18px; }
+html[data-text-size="xl"] { font-size: 20px; }
 body {
   font-family: var(--font-sans);
   background-color: var(--color-bg);
@@ -120,11 +124,38 @@ img { max-width: 100%; height: auto; }
 .copy-btn.copied { color: var(--color-accent); border-color: var(--color-accent); opacity: 1; }
 
 @media (max-width: 640px) {
-  html { font-size: 15px; }
+  html:not([data-text-size]), html[data-text-size="md"] { font-size: 15px; }
   .site-header { padding: 1.5rem 0 1rem; margin-bottom: 1.5rem; }
   .post-title { font-size: 1.5rem; }
   .category-grid { grid-template-columns: 1fr; }
   .series-nav { flex-direction: column; }
+}
+
+/* 字号切换按钮 */
+.text-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  border: 1px solid var(--color-border);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.text-size button {
+  padding: 0.15rem 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: color 0.15s, background-color 0.15s;
+}
+.text-size button + button { border-left: 1px solid var(--color-border); }
+.text-size button:hover { color: var(--color-text); background-color: var(--color-code-bg); }
+.text-size button[aria-pressed="true"] { color: var(--color-accent); background-color: var(--color-code-bg); font-weight: 600; }
+@media (max-width: 640px) {
+  .text-size { order: 3; margin-left: auto; }
 }
 
 /* Series badge */

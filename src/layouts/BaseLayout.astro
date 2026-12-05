@@ -16,6 +16,15 @@ const pageTitle = title ? `${title} - ${SITE_TITLE}` : SITE_TITLE;
     {description && <meta name="description" content={description} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{pageTitle}</title>
+    <script is:inline>
+      // 字号偏好：在首次绘制前应用，避免闪一下再变
+      try {
+        var size = localStorage.getItem('yoo:text-size');
+        if (size === 'sm' || size === 'md' || size === 'lg' || size === 'xl') {
+          document.documentElement.dataset.textSize = size;
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <header class="site-header">
@@ -27,6 +36,12 @@ const pageTitle = title ? `${title} - ${SITE_TITLE}` : SITE_TITLE;
           <a href="/series">系列</a>
           <a href="/games">游戏</a>
         </nav>
+        <div class="text-size" role="group" aria-label="正文字号">
+          <button type="button" data-size="sm" title="小号字">小</button>
+          <button type="button" data-size="md" title="标准字号">中</button>
+          <button type="button" data-size="lg" title="大号字">大</button>
+          <button type="button" data-size="xl" title="特大字号">特大</button>
+        </div>
       </div>
     </header>
     <main class="container"><slot /></main>
@@ -35,5 +50,31 @@ const pageTitle = title ? `${title} - ${SITE_TITLE}` : SITE_TITLE;
         <p>&copy; {new Date().getFullYear()} {SITE_TITLE}. Powered by Astro & Cloudflare Pages.</p>
       </div>
     </footer>
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var buttons = document.querySelectorAll('.text-size button');
+        var sizes = ['sm', 'md', 'lg', 'xl'];
+        function current() {
+          var s = root.dataset.textSize;
+          return sizes.indexOf(s) === -1 ? 'md' : s;
+        }
+        function paint() {
+          var now = current();
+          buttons.forEach(function (b) {
+            var on = b.dataset.size === now;
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+        }
+        buttons.forEach(function (b) {
+          b.addEventListener('click', function () {
+            root.dataset.textSize = b.dataset.size;
+            try { localStorage.setItem('yoo:text-size', b.dataset.size); } catch (e) {}
+            paint();
+          });
+        });
+        paint();
+      })();
+    </script>
   </body>
 </html>
