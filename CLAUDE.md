@@ -27,7 +27,8 @@ npm run build && npx wrangler pages deploy dist  # Deploy manually
 │       ├── green-cycle/        # Vite build output (gitignored)
 │       └── doudizhu-ai/        # Vite build output (gitignored)
 ├── functions/
-│   └── api/llm.ts              # Cloudflare Pages Function: AI SDK LLM proxy
+│   ├── api/llm.ts              # Cloudflare Pages Function: AI SDK LLM proxy
+│   └── tg/[[path]].ts          # Cloudflare Pages Function: 境内机器用的 Telegram Bot API 反代（只放行指定 bot id）
 ├── games/green-cycle/          # Vite + TS tower defense sub-project
 │   ├── src/                    # ECS-lite: State + 8 systems + data tables
 │   ├── docs/                   # Completed milestones & roadmap
