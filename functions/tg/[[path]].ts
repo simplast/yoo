@@ -20,7 +20,10 @@ export const onRequest = async (context: any): Promise<Response> => {
   const env = (context.env || {}) as Env;
 
   const url = new URL(request.url);
-  const rest = url.pathname.replace(/^\/tg\/?/, "");
+  // python-telegram-bot 下载文件时会对 token 里的 ":" 做 URL 编码（bot123%3A...），
+  // Cloudflare 的 url.pathname 不会自动解码，直接匹配 bot(\d+): 会失败并落到 404。
+  // 先还原 %3A，再交给下面的正则和上游。
+  const rest = url.pathname.replace(/^\/tg\/?/, "").replace(/%3A/gi, ":");
   const allowedBotId = String(env.TG_BOT_ID || DEFAULT_BOT_ID).trim();
 
   const match = rest.match(/^(file\/)?bot(\d+):[A-Za-z0-9_-]+\/.+/);
